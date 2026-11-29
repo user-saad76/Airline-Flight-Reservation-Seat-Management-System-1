@@ -184,14 +184,21 @@ public class main {
                                   seatNumber1[countingSeats] = num;
                                   countingSeats++;
                               }
-//                              if(countingSeatAvailablities<totalSeats+1){
-//                                  seatAvailablities[countingSeatAvailablities] = seat1[row][column];
-//                                  countingSeats++;
-//                              }
+                              if(countingSeatAvailablities<totalSeats+1){
+                                  seatAvailablities[countingSeatAvailablities] = seat1[row][column];
+                                  countingSeatAvailablities++;
+                              }
+
+
 
                           }
                           else if(seat1[row][column]==1){
                               System.out.print( " Booked " + "  ");
+                              if(countingSeatAvailablities<totalSeats+1){
+                                  seatAvailablities[countingSeatAvailablities] = seat1[row][column];
+                                  countingSeatAvailablities++;
+                              }
+
 
                           }
                           if( row  == 0 ||  row == 1){
