@@ -69,9 +69,9 @@ class Flight{
 class Seat{
    private int seatNumber;
    private String seatType;
-   private String isBooked;
+   private int isBooked;
 
-   Seat(int seatNumber,String seatType,String isBooked){
+   Seat(int seatNumber,String seatType,int isBooked){
        this.seatNumber = seatNumber;
        this.seatType = seatType;
        this.isBooked = isBooked;
@@ -83,7 +83,7 @@ class Seat{
     String getSeatType(){
         return seatType;
     }
-    String getIsBooked(){
+    int getIsBooked(){
        return isBooked;
     }
 
@@ -168,37 +168,59 @@ public class main {
              if(choice.equalsIgnoreCase("PK-301")){
                  String[] seatType1 = new String[totalSeats];
                  int[] seatNumber1 = new int[totalSeats];
-                 String[] seatAvailablities = new String[totalSeats];
+                 int[] seatAvailablities = new int[totalSeats];
                  int count1 = 0;
-
+                 int countingSeats = 0;
+                 int countingSeatType = 0;
+                 int countingSeatAvailablities = 0;
                   for(int row = 0;row<seat1.length;row++){
                       System.out.print("Row - " + row + "  ");
                       for(int column  = 0;column<seat1[row].length;column++){
                           if(seat1[row][column]==0){
-                              System.out.print(" Available " +  "  ");
-                              seatAvailablities[count1] = " Available ";
+                              count1++;
+                              int num = count1;
+                              System.out.print( num +  " Available " +  "  ");
+                              if(countingSeats<totalSeats+1){
+                                  seatNumber1[countingSeats] = num;
+                                  countingSeats++;
+                              }
+//                              if(countingSeatAvailablities<totalSeats+1){
+//                                  seatAvailablities[countingSeatAvailablities] = seat1[row][column];
+//                                  countingSeats++;
+//                              }
+
                           }
                           else if(seat1[row][column]==1){
                               System.out.print( " Booked " + "  ");
-                              seatAvailablities[count1] = " Booked ";
 
                           }
-                          count1++;
+                          if( row  == 0 ||  row == 1){
+                              if(countingSeatType<totalSeats+1){
+                                  seatType1[countingSeatType] = " Business ";
+                              }
+                            }
+                          else{
+                              if(countingSeatType<totalSeats+1){
+                                  seatType1[countingSeatType] = " Economic";
+                              }
+                         }
+                          countingSeatType++;
                       }
                       System.out.println();
                   }
+
 
                  System.out.print("You want to booked a ticket or not (Yes/No) or Cancel :  ");
                  String ticketBooked = input.nextLine();
                  if(ticketBooked.equalsIgnoreCase("Yes")){
                      System.out.print("Enter the seat row you want to booked : ");
                      int bookedSeatRow = input.nextInt();
-                             if( bookedSeatRow == 0 ||  bookedSeatRow == 1){
-                               seatType1[bookedSeatRow] = " Business ";
-                             }
-                             else{
-                                 seatType1[bookedSeatRow] = " Economic";
-                             }
+//                             if( bookedSeatRow == 0 ||  bookedSeatRow == 1){
+//                               seatType1[bookedSeatRow] = " Business ";
+//                             }
+//                             else{
+//                                 seatType1[bookedSeatRow] = " Economic";
+//                             }
 
                      System.out.print("Enter the seat column you want to booked : ");
                      int bookedSeatColumn = input.nextInt();
@@ -248,11 +270,20 @@ public class main {
                        }
                  }
                  for(int x = 0;x<totalSeats;x++){
-                     seat[x] = new Seat(seatNumber1[x],seatType1[x],seatAvailablities[x]);
+                    seat[x] = new Seat(seatNumber1[x],seatType1[x],seatAvailablities[x]);
                  }
                  for(int y = 0; y<totalSeats;y++){
                      System.out.println(seat[y].getSeatNumber() + "   "  +  seat[y].getSeatType() +  "    " + seat[y].getIsBooked());
                  }
+
+//                 for(int y = 0;y<totalSeats;y++){
+//                     if( row  == 0 ||  row == 1){
+//                          seatType1[row] = " Business ";
+//                      }
+//                      else{
+//                          seatType1[row] = " Economic";
+//                      }
+//                 }
 
 
              } else if (choice.equalsIgnoreCase("PK-405")) {
