@@ -1,3 +1,4 @@
+import java.util.Random;
 import java.util.Scanner;
 
 class Person{
@@ -91,11 +92,19 @@ class Seat{
 
 
 }
-class Reservation {
+class Reservation  {
+     Passenger passenger;
 
+     Reservation(Passenger passenger){
+        this.passenger = passenger;
+     }
 
 }
+
 class Airline{
+      Reservation[] reservations = new Reservation[10];
+      int totalReservation = 0;
+
 
 }
 
@@ -164,6 +173,36 @@ public class main {
                 {booked, booked, booked, booked},
                 {booked, booked, booked, booked},
         };
+        String[] name = new String[10];
+        int[] age = new int[10];
+        String[] phoneNumber = new String[10];
+        int[] passportNumber = new int[10];
+        int[] passportID= new int[10];
+        Random random = new Random();
+
+        int t = 0;
+        while(t<10){
+            System.out.println("*********************PassengerInformation********************");
+            System.out.println();
+            System.out.print("Enter your name : ");
+            name[t] = input.nextLine();
+            System.out.print("Enter your age : ");
+            age[t] = input.nextInt();
+            System.out.print("Enter phone number : ");
+            phoneNumber[t] = input.nextLine();
+            passportNumber[t] = random.nextInt(5);
+            System.out.println(" Passport name = " + passportNumber[t]);
+            passportID[t] = random.nextInt(10);
+            System.out.println("PassportID = " + passportID[t]);
+
+
+
+
+
+
+
+            t++;
+        }
 
         while (true) {
             System.out.print("Search flightName you want to booked seat: ");
