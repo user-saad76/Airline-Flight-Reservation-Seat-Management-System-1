@@ -365,6 +365,9 @@ public class main {
                                   break;
                               }
                           }
+                      } else if (ticketBooked.equalsIgnoreCase("No")) {
+                          System.out.println("Thankyou !");
+                          break;
                       }
 
                   } else if (choice.equalsIgnoreCase("PK-405")) {
