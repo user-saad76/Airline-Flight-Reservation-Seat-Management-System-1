@@ -224,8 +224,9 @@ public class main {
         int[] passportID= new int[10];
         Random random = new Random();
 
+        Airline airline = new Airline();
         int t = 0;
-          while(t<1){
+          while(t<5){
             System.out.println("*********************PassengerInformation********************");
             System.out.println();
             System.out.print("Enter your name : ");
@@ -244,7 +245,7 @@ public class main {
 
             Passenger passenger = new Passenger(passportID[t],email[t], name[t],age[t],phoneNumber[t],passportNumber[t]);
 
-              Airline airline = new Airline();
+
 
 
               while (true) {
@@ -330,6 +331,7 @@ public class main {
                                                   passenger, flight[0],bookedSeatRow,bookedSeatColumn,
                                                   seatType, ticketPrice
                                           );
+                                          airline.addReservation(reservations);
 
                                           break;
                                       } else if (seat1[bookedSeatRow][bookedSeatColumn] == 1) {
@@ -438,6 +440,7 @@ public class main {
                                                   passenger, flight[1],bookedSeatRow,bookedSeatColumn,
                                                   seatType, ticketPrice
                                           );
+                                          airline.addReservation(reservations);
                                           break;
                                       } else if (seat2[bookedSeatRow][bookedSeatColumn] == 1) {
                                           isbooked = false;
@@ -473,6 +476,10 @@ public class main {
                               }
                           }
 
+                      }
+                      else if (ticketBooked.equalsIgnoreCase("No")) {
+                          System.out.println("Thankyou !");
+                          break;
                       }
                   } else if (choice.equalsIgnoreCase("PK-701")) {
                       String[] seatType3 = new String[totalSeats];
@@ -541,6 +548,7 @@ public class main {
                                                   passenger, flight[1],bookedSeatRow,bookedSeatColumn,
                                                   seatType, ticketPrice
                                           );
+                                          airline.addReservation(reservations);
                                           break;
                                       } else if (seat3[bookedSeatRow][bookedSeatColumn] == 1) {
                                           isbooked = false;
@@ -576,6 +584,10 @@ public class main {
                               }
                           }
 
+                      }
+                      else if (ticketBooked.equalsIgnoreCase("No")) {
+                          System.out.println("Thankyou !");
+                          break;
                       }
 
 
@@ -648,6 +660,7 @@ public class main {
                                                   passenger, flight[1],bookedSeatRow,bookedSeatColumn,
                                                   seatType, ticketPrice
                                           );
+                                          airline.addReservation(reservations);
                                           break;
                                       } else if (seat4[bookedSeatRow][bookedSeatColumn] == 1) {
                                           isbooked = false;
@@ -684,6 +697,10 @@ public class main {
                           }
 
                       }
+                      else if (ticketBooked.equalsIgnoreCase("No")) {
+                          System.out.println("Thankyou !");
+                          break;
+                      }
 
 
                   }
@@ -692,10 +709,10 @@ public class main {
 
         }
         System.out.println("**********************Booking Details of Passenger*******************");
-        Reservation[] reservations = new Reservation[10];
-          for(int j = 0;j<10;j++){
+
+          for(int j = 0;j< airline.totalReservation;j++){
               System.out.println();
-              reservations[j].displayBookingDetails();
+              airline.reservations[j].displayBookingDetails();
           }
 
 
